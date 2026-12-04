@@ -290,13 +290,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   moveInput: 0
-  moveSpeed: 8
-  groundAcceleration: 40
-  airAcceleration: 15
+  moveSpeed: 7.5
+  groundAcceleration: 60
   jumpingPower: 26
-  apexThreshold: 0.1
+  apexThreshold: 0.5
   apexGravityMultiplier: 0.5
-  apexControlMultiplier: 1.5
+  apexControlMultiplier: 2
+  jumpBufferDuration: 0.1
+  coyoteTimeDuration: 0.1
   groundCheckTransform: {fileID: 1885951021460770886}
   groundCheckSize: {x: 0.5, y: 0.1}
   groundLayer:

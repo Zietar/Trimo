@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector] public float moveInput;
     [SerializeField] private float moveSpeed;
     [SerializeField] private float groundAcceleration;
-    [SerializeField] private float airAcceleration;
+    private float airAcceleration;
 
 
     // Jump
@@ -29,6 +29,20 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float apexGravityMultiplier;
     [SerializeField] private float apexControlMultiplier;
 
+
+    // Jump Buffering
+    [Header("Jump Buffering")]
+    private float jumpBufferTimer;
+    [SerializeField] private float jumpBufferDuration;
+
+    // Coyote Time
+    [Header("Coyote Time")]
+    private float coyoteTimer;
+    [SerializeField] private float coyoteTimeDuration;
+
+    // Double Jump
+    private bool canDoubleJump;
+    [HideInInspector] public int JumpCount;
 
     // Ground Check
     [Header("Ground Check")]
@@ -45,15 +59,58 @@ public class PlayerMovement : MonoBehaviour
 
     public void Jump(InputAction.CallbackContext context)
     {
-        if (context.performed && IsGrounded())
+        if (context.performed)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingPower);
+            jumpBufferTimer = jumpBufferDuration;
         }
 
         // Variable Jump Height (zmienna wysokość skoku)
         if (context.canceled && rb.linearVelocity.y > 0)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * 0.5f);
+        }
+    }
+
+
+    private void HandleJumpBuffer()
+    {
+        if (jumpBufferTimer > 0)
+        {
+            if (IsGrounded() || coyoteTimer > 0f)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingPower);
+                jumpBufferTimer = 0f;
+                coyoteTimer = 0f;
+                canDoubleJump = true;
+                JumpCount = 1;
+            }
+            else if (canDoubleJump)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingPower);
+
+                jumpBufferTimer = 0f;
+                canDoubleJump = false;
+                JumpCount = 2;
+            }
+            else
+            {
+                jumpBufferTimer -= Time.fixedDeltaTime;
+            }
+        }
+    }
+
+
+    private void HandleCoyoteTime()
+    {
+        if (IsGrounded())
+        {
+            coyoteTimer = coyoteTimeDuration;
+            canDoubleJump = false;
+            JumpCount = 0;
+        }
+        else
+        {
+            coyoteTimer -= Time.fixedDeltaTime;
         }
     }
 
@@ -121,11 +178,17 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
 
         normalGravity = rb.gravityScale;
+
+        airAcceleration = groundAcceleration * 0.5f;
     }
 
 
     private void FixedUpdate()
     {
+        HandleCoyoteTime();
+
+        HandleJumpBuffer();
+
         ApexGravityModifier();
 
         HandleMovement();

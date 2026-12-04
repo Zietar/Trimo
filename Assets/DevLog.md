@@ -1,17 +1,20 @@
-0.0.1
+###### 0.0.1
 - Project initialized; baseline project files configured.
-0.0.2
+###### 0.0.2
 - Scene created; additional project files configured.
 - Tilemap objects and the player object created.
 - Textures applied to the terrain and the player.
 - Implemented a functional player movement script.
-0.0.3
-- dodano animacje idle gracza
-- dodano obracanie gracza kiedy zmienia kierunek poruszania
-- dodano animacje poruszania gracza
-- dodano tarnzycje animacji poruszanie - idle
-- dodano animacje skoku spadania gracza
-- utworzono skrypt dla kamery do płynnego podążania za celem
-- dodano muzykę w tle
-- dodano scenę main menu, z tytułem gry i przyciskami
-- przycisk new game oraz quit w pełni funkcjonalne
+###### 0.0.3
+- Added player idle animations.
+- Implemented player rotation when changing movement direction.
+- Added player movement animations.
+- Implemented transitions between movement and idle animations.
+- Added player jumping and falling animations.
+- Created a camera script for smooth target following.
+- Added background music.
+- Created the main menu scene, featuring the game title and interactive buttons.
+- Implemented fully functional New Game and Quit buttons.
+###### 0.0.4
+- Implemented an advanced player movement system featuring state-dependent acceleration, apex modifiers, jump buffering, coyote time, and double jump mechanics.
+- Added a double jump animation.

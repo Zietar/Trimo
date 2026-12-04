@@ -20,6 +20,7 @@ public class PlayerAnimation : MonoBehaviour
         animator.SetFloat("Speed", Mathf.Abs(playerMovement.moveInput));
         animator.SetBool("IsGrounded", playerMovement.IsGrounded());
         animator.SetFloat("YVelocity", rb.linearVelocity.y);
+        animator.SetInteger("JumpCount", playerMovement.JumpCount);
 
         if (playerMovement.moveInput > 0 && !isFacingRight) Flip();
         else if (playerMovement.moveInput < 0 && isFacingRight) Flip();
