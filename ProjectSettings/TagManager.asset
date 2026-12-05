@@ -38,8 +38,11 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Background
+  - name: BackgroundFar
     uniqueID: 25497601
+    locked: 0
+  - name: BackgroundNear
+    uniqueID: 3246258293
     locked: 0
   - name: Player
     uniqueID: 3331567009

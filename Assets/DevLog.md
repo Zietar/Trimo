@@ -18,3 +18,6 @@
 ###### 0.0.4
 - Implemented an advanced player movement system featuring state-dependent acceleration, apex modifiers, jump buffering, coyote time, and double jump mechanics.
 - Added a double jump animation.
+###### 0.0.5
+- Added an NPC named Henry, with whom the player can interact through dialogue.
+- Expanded the level layout.
