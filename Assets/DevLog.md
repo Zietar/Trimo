@@ -21,3 +21,6 @@
 ###### 0.0.5
 - Added an NPC named Henry, with whom the player can interact through dialogue.
 - Expanded the level layout.
+###### 0.0.6
+- Designed and implemented the interaction system.
+- The player can now talk to the NPC Henry using a dedicated interaction button.
